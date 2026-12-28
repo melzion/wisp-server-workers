@@ -1,3 +1,4 @@
+
 name: Update wasm-bindgen
 
 on:
@@ -16,12 +17,11 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
-            - name: Update wasm-bindgen dependencies
+      - name: Update wasm-bindgen dependencies
         run: |
           cargo update -p js-sys --precise 0.3.82
           cargo update -p web-sys --precise 0.3.82
           cargo update -p wasm-bindgen --precise 0.2.105
-      
 
       - name: Save updated lockfile
         run: |
