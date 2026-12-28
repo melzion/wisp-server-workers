@@ -4,7 +4,7 @@ main = "build/worker/shim.mjs"
 compatibility_date = "2023-12-01"
 
 [build]
-command = "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal && . \"$HOME/.cargo/env\" && rustup target add wasm32-unknown-unknown && cargo install -q worker-build@^0.1 && worker-build --release"
+command = "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal && . \"$HOME/.cargo/env\" && rustup target add wasm32-unknown-unknown && cargo install -q worker-build@^0.1 && cargo install -q wasm-bindgen-cli --version 0.2.100 --locked --force && worker-build --release"
 
 [env.dev]
-build = { command = "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal && . \"$HOME/.cargo/env\" && rustup target add wasm32-unknown-unknown && cargo install -q worker-build@^0.1 && worker-build --dev" }
+build = { command = "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal && . \"$HOME/.cargo/env\" && rustup target add wasm32-unknown-unknown && cargo install -q worker-build@^0.1 && cargo install -q wasm-bindgen-cli --version 0.2.100 --locked --force && worker-build --dev" }
